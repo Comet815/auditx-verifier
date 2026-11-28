@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>审查报告 · case-muse-seat-01</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0b0e16; color:#e5e7eb;
+         font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:1180px; margin:0 auto; padding:48px 40px 80px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:1px; }
+  .sub { color:#8b98ad; font-size:15px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+          border-bottom:1px solid #1e293b; padding-bottom:24px; margin-bottom:28px; }
+  .verdict { text-align:right; }
+  .verdict .r { font-size:30px; font-weight:700; color:#fb7185; letter-spacing:2px; }
+  .verdict .r.pass { color:#4ade80; }
+  .verdict .r.cond { color:#fbbf24; }
+  .verdict .d { color:#8b98ad; font-size:13px; margin-top:4px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:0 0 26px; }
+  .cell { background:#0f1420; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; }
+  .cell .k { color:#64748b; font-size:12px; letter-spacing:2px; }
+  .cell .v { font-size:20px; font-weight:600; margin-top:4px; }
+  .cell .v small { font-size:12px; color:#94a3b8; font-weight:400; }
+  .banner { border-radius:12px; padding:14px 18px; margin-bottom:26px; border:1px solid; }
+  .banner.pass { background:#08170f; border-color:#14532d; color:#86efac; }
+  .banner.fail { background:#1c0a10; border-color:#7f1d1d; color:#fca5a5; }
+  .banner ul { margin:8px 0 0 18px; }
+  h2 { font-size:19px; margin:34px 0 14px; color:#cbd5e1; letter-spacing:1px; }
+  .finding { background:#0f1420; border:1px solid #1e293b; border-radius:14px;
+              padding:18px 20px; margin-bottom:14px; }
+  .finding header { display:flex; gap:10px; align-items:center; font-size:12px; margin-bottom:8px; }
+  .fid { color:#67e8f9; font-weight:700; letter-spacing:1px; }
+  .chip { color:var(--c); border:1px solid var(--c); border-radius:999px;
+           padding:1px 10px; font-size:12px; }
+  .dim { color:#94a3b8; }
+  .ruling { margin-left:auto; color:#86efac; }
+  .finding h3 { font-size:16px; margin:0 0 10px; font-weight:600; }
+  .code { position:relative; background:#070a11; border:1px solid #1e293b; border-left:3px solid #22d3ee;
+           border-radius:8px; padding:12px 14px; overflow:auto; margin:0 0 10px; }
+  .code code { font-family:Consolas,monospace; font-size:13px; color:#cbd5e1; }
+  .code .src { position:absolute; right:10px; top:8px; font-size:11px; color:#475569; }
+  .loc, .why, .fix { font-size:13.5px; color:#94a3b8; margin:6px 0; }
+  .loc code { color:#67e8f9; }
+  .why b { color:#86efac; } .fix b { color:#fbbf24; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; color:#64748b; font-weight:500; padding:8px 10px; border-bottom:1px solid #1e293b; }
+  td { padding:8px 10px; border-bottom:1px solid #131a26; vertical-align:top; }
+  .seq { color:#475569; width:38px; }
+  .ev { color:#cbd5e1; margin-right:8px; }
+  .mono { font-family:Consolas,monospace; }
+  .dim { color:#64748b; }
+  details summary { cursor:pointer; color:#67e8f9; font-size:12px; }
+  .raw { background:#070a11; border-radius:8px; padding:12px; font-size:12px;
+          color:#94a3b8; max-height:280px; overflow:auto; }
+  .conds { margin:0 0 8px 20px; color:#cbd5e1; font-size:14px; }
+  .conds li { margin:6px 0; }
+  .foot { margin-top:36px; color:#475569; font-size:12.5px; border-top:1px solid #1e293b; padding-top:18px; }
+  .fp { font-family:Consolas,monospace; color:#a78bfa; }
+</style></head>
+<body><div class="wrap">
+
+<div class="top">
+  <div>
+    <div class="brand">青北鹿 · AUDITX 审查庭</div>
+    <h1>审查报告</h1>
+    <div class="sub">case-muse-seat-01 · 严苛度 deep
+      · 维度 logic、quality</div>
+  </div>
+  <div class="verdict">
+    <div class="r ">REJECT</div>
+    <div class="d">事件 20 条 · 结案摘要 7 条维持</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="cell"><div class="k">缺陷总数</div><div class="v">7</div></div>
+  <div class="cell"><div class="k">严重 / 一般 / 提示</div>
+    <div class="v">0 / 4 / 3
+    <small>0 阻断</small></div></div>
+  <div class="cell"><div class="k">被审对象</div>
+    <div class="v" style="font-size:15px">local-worker-blind
+    <small>code</small></div></div>
+  <div class="cell"><div class="k">快照哈希</div>
+    <div class="v mono" style="font-size:12px;word-break:break-all">sha256:011ead34d2d60fd3bcd27a7aee1ab610f9b3a6c79227fd1d99e29f0617d10788</div></div>
+</div>
+
+<div class="banner pass">
+  <b>包外验证：全部通过</b>（V1-V9＋V10 签名 / V11 证据核对）
+  
+</div>
+
+<h2>缺陷清单</h2>
+
+        <article class="finding">
+          <header>
+            <span class="fid">F-001</span>
+            <span class="chip" style="--c:#fbbf24">一般</span>
+            <span class="dim">logic</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>If the server answers with a non-JSON body (an error page or plain text with status 200), json.loads raises JSONDecodeError, which is not covered by the HTTPError/URLError handlers below, so the tool dies with a raw traceback instead of a clean error message.</h3>
+          <pre class="code"><code>payload = json.loads(r.read().decode(&quot;utf-8&quot;))</code><span class="src">local_worker.py:84</span></pre>
+          <p class="loc">位置：<code>local_worker.py:84</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          <p class="fix"><b>整改建议</b>：try:
+            payload = json.loads(r.read().decode(&quot;utf-8&quot;))
+        except json.JSONDecodeError as ex:
+            raise SystemExit(f&quot;llama.cpp 返回了非 JSON 响应: {ex}&quot;)</p>
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-002</span>
+            <span class="chip" style="--c:#fbbf24">一般</span>
+            <span class="dim">logic</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>Only the fully-fenced reply is caught by the fullmatch above. When the reply has trailing prose after the closing fence, this branch strips the opening fence line, but the closing fence stays in the returned code because the trailing-fence regex only matches at the very end of the text.</h3>
+          <pre class="code"><code>if t.startswith(&quot;```&quot;):</code><span class="src">local_worker.py:44</span></pre>
+          <p class="loc">位置：<code>local_worker.py:44</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-005</span>
+            <span class="chip" style="--c:#fbbf24">一般</span>
+            <span class="dim">logic</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>When finish_reason is &#x27;length&#x27;, the generated code is truncated, but after printing a warning the truncated code is still written to --out and the process exits 0, so a calling script cannot tell the file it got is incomplete.</h3>
+          <pre class="code"><code>if finish == &quot;length&quot;:
+        print(&quot;[warn] 撞到 max_tokens 被截断，调大 --max-tokens&quot;, file=sys.stderr)</code><span class="src">local_worker.py:150-151</span></pre>
+          <p class="loc">位置：<code>local_worker.py:150-151</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-006</span>
+            <span class="chip" style="--c:#fbbf24">一般</span>
+            <span class="dim">logic</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>--check is silently ignored when the result goes to stdout: the syntax check only exists inside the --out branch, so passing --check without --out validates nothing and gives no hint of that.</h3>
+          <pre class="code"><code>if args.check:</code><span class="src">local_worker.py:162</span></pre>
+          <p class="loc">位置：<code>local_worker.py:162</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-003</span>
+            <span class="chip" style="--c:#38bdf8">提示</span>
+            <span class="dim">quality</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>call() mutates the server&#x27;s response dict by injecting a private _elapsed key. Anything else consuming the payload sees a field the server never sent, and a non-dict payload would crash here. Carry the elapsed time alongside the payload instead.</h3>
+          <pre class="code"><code>payload[&quot;_elapsed&quot;] = time.time() - started</code><span class="src">local_worker.py:92</span></pre>
+          <p class="loc">位置：<code>local_worker.py:92</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-004</span>
+            <span class="chip" style="--c:#38bdf8">提示</span>
+            <span class="dim">quality</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>The system prompt orders the model to output only code and to fill every TODO, but the tool&#x27;s own usage docs also advertise pure Q&amp;A and short generation tasks, where that instruction works against the answer. The prompt makes no distinction between the two modes.</h3>
+          <pre class="code"><code>SYSTEM = (</code><span class="src">local_worker.py:30</span></pre>
+          <p class="loc">位置：<code>local_worker.py:30</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          
+        </article>
+        <article class="finding">
+          <header>
+            <span class="fid">F-007</span>
+            <span class="chip" style="--c:#38bdf8">提示</span>
+            <span class="dim">quality</span>
+            <span class="ruling">sustained</span>
+          </header>
+          <h3>The skeleton file is opened without a context manager and read inline; the handle is only closed by refcounting, which is not guaranteed on all runtimes.</h3>
+          <pre class="code"><code>skeleton = open(args.skeleton, encoding=&quot;utf-8&quot;).read()</code><span class="src">local_worker.py:124</span></pre>
+          <p class="loc">位置：<code>local_worker.py:124</code></p>
+          <p class="why"><b>裁定理由</b>：经复核：证据指向的源码行与 quote 逐字一致，维持原判。</p>
+          <p class="fix"><b>整改建议</b>：with open(args.skeleton, encoding=&quot;utf-8&quot;) as fh:
+                skeleton = fh.read()</p>
+        </article>
+
+<h2>整改条件</h2>
+<ol class=conds><li>json.loads 的非 JSON 响应要有干净的失败路径，不是裸 traceback</li><li>finish_reason=length 时不能静默写出截断文件并退 0</li><li>--check 在无 --out 时要么生效要么明说忽略</li><li>跨块假报由桥在入库前过滤，过滤明细随案归档（dropped_detail）</li></ol>
+
+<h2>事件时间线</h2>
+<table>
+  <thead><tr><th>#</th><th>事件</th><th>时间</th><th>席位</th><th>阶段</th><th>载荷</th></tr></thead>
+  <tbody>
+        <tr>
+          <td class="seq">01</td>
+          <td><span class="ev">立案</span>
+              <code class="mono">CASE_OPEN</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:12</td>
+          <td>arbiter</td>
+          <td class="dim">opening</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;artifact&quot;: {
+    &quot;artifact_id&quot;: &quot;local-worker-blind&quot;,
+    &quot;kind&quot;: &quot;code&quot;,
+    &quot;manifest&quot;: {
+      &quot;path&quot;: &quot;artifact.manifest.json&quot;,
+      &quot;sha256&quot;: &quot;sha256:314af7762cae1ae33268b0091b95551189b5cca922407389df20a9a309489bd0&quot;
+    },
+    &quot;snapshot_hash&quot;: &quot;sha256:011ead34d2d60fd3bcd27a7aee1ab610f9b3a6c79227fd1d99e29f0617d10788&quot;,
+    &quot;uri&quot;: &quot;artifact/local_worker.py&quot;
+  },
+  &quot;dimensions&quot;: [
+    &quot;logic&quot;,
+    &quot;quality&quot;
+  ],
+  &quot;max_rounds&quot;: 3,
+  &quot;min_findings&quot;: {
+    &quot;logic&quot;: 1,
+    &quot;quality&quot;: 1
+  },
+  &quot;rigor&quot;: &quot;deep&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">02</td>
+          <td><span class="ev">发席</span>
+              <code class="mono">SEAT_GRANTED</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:12</td>
+          <td>arbiter</td>
+          <td class="dim">opening</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;assignee&quot;: {
+    &quot;host_id&quot;: &quot;muse-linux&quot;,
+    &quot;model&quot;: &quot;muse-wonder-full&quot;,
+    &quot;thread_id&quot;: &quot;blindtest-2026-11-27&quot;,
+    &quot;vendor&quot;: &quot;muse&quot;
+  },
+  &quot;blind&quot;: true,
+  &quot;dimensions&quot;: [
+    &quot;logic&quot;,
+    &quot;quality&quot;
+  ],
+  &quot;lease&quot;: {
+    &quot;expires_at&quot;: &quot;2026-11-27T11:21:12.970242+00:00&quot;,
+    &quot;lease_hash&quot;: &quot;sha256:2a6cfe395dc51e47753e0a60f7cb7d256b551d19d3ba0d97165a1d9c79a0f318&quot;,
+    &quot;lease_id&quot;: &quot;lease-S-MUSE&quot;
+  },
+  &quot;role&quot;: &quot;reviewer&quot;,
+  &quot;seat_id&quot;: &quot;S-MUSE&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">03</td>
+          <td><span class="ev">发席</span>
+              <code class="mono">SEAT_GRANTED</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">opening</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;assignee&quot;: {
+    &quot;host_id&quot;: &quot;local&quot;,
+    &quot;model&quot;: &quot;human&quot;,
+    &quot;thread_id&quot;: &quot;local&quot;,
+    &quot;vendor&quot;: &quot;client&quot;
+  },
+  &quot;blind&quot;: true,
+  &quot;dimensions&quot;: [],
+  &quot;lease&quot;: {
+    &quot;expires_at&quot;: &quot;2026-11-27T11:21:13.013732+00:00&quot;,
+    &quot;lease_hash&quot;: &quot;sha256:439d2b52fd820e44b3205bdadfae76777b8d35382994a71e8aaf91322417dfed&quot;,
+    &quot;lease_id&quot;: &quot;lease-S-P&quot;
+  },
+  &quot;role&quot;: &quot;producer&quot;,
+  &quot;seat_id&quot;: &quot;S-P&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">04</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;If the server answers with a non-JSON body (an error page or plain text with status 200), json.loads raises JSONDecodeError, which is not covered by the HTTPError/URLError handlers below, so the tool dies with a raw traceback instead of a clean error message.&quot;,
+  &quot;dimension&quot;: &quot;logic&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;payload = json.loads(r.read().decode(\&quot;utf-8\&quot;))&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:84&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-001&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:84&quot;,
+    &quot;quote&quot;: &quot;payload = json.loads(r.read().decode(\&quot;utf-8\&quot;))&quot;
+  },
+  &quot;severity&quot;: &quot;MINOR&quot;,
+  &quot;suggestion&quot;: &quot;try:\n            payload = json.loads(r.read().decode(\&quot;utf-8\&quot;))\n        except json.JSONDecodeError as ex:\n            raise SystemExit(f\&quot;llama.cpp 返回了非 JSON 响应: {ex}\&quot;)&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">05</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;Only the fully-fenced reply is caught by the fullmatch above. When the reply has trailing prose after the closing fence, this branch strips the opening fence line, but the closing fence stays in the returned code because the trailing-fence regex only matches at the very end of the text.&quot;,
+  &quot;dimension&quot;: &quot;logic&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;if t.startswith(\&quot;```\&quot;):&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:44&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-002&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:44&quot;,
+    &quot;quote&quot;: &quot;if t.startswith(\&quot;```\&quot;):&quot;
+  },
+  &quot;severity&quot;: &quot;MINOR&quot;,
+  &quot;suggestion&quot;: &quot;&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">06</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;call() mutates the server&#x27;s response dict by injecting a private _elapsed key. Anything else consuming the payload sees a field the server never sent, and a non-dict payload would crash here. Carry the elapsed time alongside the payload instead.&quot;,
+  &quot;dimension&quot;: &quot;quality&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;payload[\&quot;_elapsed\&quot;] = time.time() - started&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:92&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-003&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:92&quot;,
+    &quot;quote&quot;: &quot;payload[\&quot;_elapsed\&quot;] = time.time() - started&quot;
+  },
+  &quot;severity&quot;: &quot;INFO&quot;,
+  &quot;suggestion&quot;: &quot;&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">07</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;The system prompt orders the model to output only code and to fill every TODO, but the tool&#x27;s own usage docs also advertise pure Q&amp;A and short generation tasks, where that instruction works against the answer. The prompt makes no distinction between the two modes.&quot;,
+  &quot;dimension&quot;: &quot;quality&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;SYSTEM = (&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:30&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-004&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:30&quot;,
+    &quot;quote&quot;: &quot;SYSTEM = (&quot;
+  },
+  &quot;severity&quot;: &quot;INFO&quot;,
+  &quot;suggestion&quot;: &quot;&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">08</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;When finish_reason is &#x27;length&#x27;, the generated code is truncated, but after printing a warning the truncated code is still written to --out and the process exits 0, so a calling script cannot tell the file it got is incomplete.&quot;,
+  &quot;dimension&quot;: &quot;logic&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;if finish == \&quot;length\&quot;:\n        print(\&quot;[warn] 撞到 max_tokens 被截断，调大 --max-tokens\&quot;, file=sys.stderr)&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:150-151&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-005&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:150-151&quot;,
+    &quot;quote&quot;: &quot;if finish == \&quot;length\&quot;:\n        print(\&quot;[warn] 撞到 max_tokens 被截断，调大 --max-tokens\&quot;, file=sys.stderr)&quot;
+  },
+  &quot;severity&quot;: &quot;MINOR&quot;,
+  &quot;suggestion&quot;: &quot;&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">09</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;--check is silently ignored when the result goes to stdout: the syntax check only exists inside the --out branch, so passing --check without --out validates nothing and gives no hint of that.&quot;,
+  &quot;dimension&quot;: &quot;logic&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;if args.check:&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:162&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-006&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:162&quot;,
+    &quot;quote&quot;: &quot;if args.check:&quot;
+  },
+  &quot;severity&quot;: &quot;MINOR&quot;,
+  &quot;suggestion&quot;: &quot;&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">10</td>
+          <td><span class="ev">提交缺陷</span>
+              <code class="mono">FINDING</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;claim&quot;: &quot;The skeleton file is opened without a context manager and read inline; the handle is only closed by refcounting, which is not guaranteed on all runtimes.&quot;,
+  &quot;dimension&quot;: &quot;quality&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;content&quot;: &quot;skeleton = open(args.skeleton, encoding=\&quot;utf-8\&quot;).read()&quot;,
+      &quot;kind&quot;: &quot;quote&quot;,
+      &quot;uri&quot;: &quot;local_worker.py:124&quot;
+    }
+  ],
+  &quot;finding_id&quot;: &quot;F-007&quot;,
+  &quot;location&quot;: {
+    &quot;locator&quot;: &quot;local_worker.py:124&quot;,
+    &quot;quote&quot;: &quot;skeleton = open(args.skeleton, encoding=\&quot;utf-8\&quot;).read()&quot;
+  },
+  &quot;severity&quot;: &quot;INFO&quot;,
+  &quot;suggestion&quot;: &quot;with open(args.skeleton, encoding=\&quot;utf-8\&quot;) as fh:\n                skeleton = fh.read()&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">11</td>
+          <td><span class="ev">交卷</span>
+              <code class="mono">SCAN_DONE</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;checklist&quot;: [
+    {
+      &quot;item&quot;: &quot;异常路径：捕获范围是否覆盖真实失败模式&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    },
+    {
+      &quot;item&quot;: &quot;控制流：分支条件与返回值能否被调用方区分&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    },
+    {
+      &quot;item&quot;: &quot;资源生命周期：文件/连接是否确定释放&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    },
+    {
+      &quot;item&quot;: &quot;参数校验：空值 / 截断 / 越界&quot;,
+      &quot;result&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;dimension&quot;: &quot;logic&quot;,
+  &quot;findings_submitted&quot;: 4
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">12</td>
+          <td><span class="ev">交卷</span>
+              <code class="mono">SCAN_DONE</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>S-MUSE</td>
+          <td class="dim">blind</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;checklist&quot;: [
+    {
+      &quot;item&quot;: &quot;可读性与命名&quot;,
+      &quot;result&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;item&quot;: &quot;资源管理风格（with vs 裸 open）&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    },
+    {
+      &quot;item&quot;: &quot;文档与实现的一致性&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    },
+    {
+      &quot;item&quot;: &quot;副作用与可变性（是否改写入参）&quot;,
+      &quot;result&quot;: &quot;flag&quot;
+    }
+  ],
+  &quot;dimension&quot;: &quot;quality&quot;,
+  &quot;findings_submitted&quot;: 3
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">13</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-001&quot;,
+  &quot;verdict_id&quot;: &quot;V-001&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">14</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-002&quot;,
+  &quot;verdict_id&quot;: &quot;V-002&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">15</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-003&quot;,
+  &quot;verdict_id&quot;: &quot;V-003&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">16</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-004&quot;,
+  &quot;verdict_id&quot;: &quot;V-004&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">17</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-005&quot;,
+  &quot;verdict_id&quot;: &quot;V-005&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">18</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:13</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-006&quot;,
+  &quot;verdict_id&quot;: &quot;V-006&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">19</td>
+          <td><span class="ev">裁定</span>
+              <code class="mono">VERDICT</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:14</td>
+          <td>arbiter</td>
+          <td class="dim">cross</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;cites&quot;: [],
+  &quot;rationale&quot;: &quot;经复核：证据指向的源码行与 quote 逐字一致，维持原判。&quot;,
+  &quot;ruling&quot;: &quot;sustained&quot;,
+  &quot;target_finding&quot;: &quot;F-007&quot;,
+  &quot;verdict_id&quot;: &quot;V-007&quot;
+}</pre></details></td>
+        </tr>
+        <tr>
+          <td class="seq">20</td>
+          <td><span class="ev">结案</span>
+              <code class="mono">CASE_FROZEN</code></td>
+          <td class="mono dim">2026-11-27<br>07:21:14</td>
+          <td>arbiter</td>
+          <td class="dim">remediation</td>
+          <td><details><summary>查看</summary><pre class="raw">{
+  &quot;archive&quot;: {
+    &quot;frozen_snapshot_hash&quot;: &quot;sha256:77cf3c2e72f3678110c33b03a5e03a1f20cc05b82ee9db338c3f5ec32f649dd2&quot;,
+    &quot;memory_candidates&quot;: []
+  },
+  &quot;conditions&quot;: [
+    &quot;json.loads 的非 JSON 响应要有干净的失败路径，不是裸 traceback&quot;,
+    &quot;finish_reason=length 时不能静默写出截断文件并退 0&quot;,
+    &quot;--check 在无 --out 时要么生效要么明说忽略&quot;,
+    &quot;跨块假报由桥在入库前过滤，过滤明细随案归档（dropped_detail）&quot;
+  ],
+  &quot;countersign&quot;: &quot;&quot;,
+  &quot;digest&quot;: {
+    &quot;by_severity&quot;: {
+      &quot;INFO&quot;: 3,
+      &quot;MINOR&quot;: 4
+    },
+    &quot;overruled&quot;: 0,
+    &quot;retracted&quot;: 0,
+    &quot;sustained&quot;: 7
+  },
+  &quot;release&quot;: &quot;reject&quot;
+}</pre></details></td>
+        </tr></tbody>
+</table>
+
+<div class="foot">
+  <p>复核方式：<code>python verify_review_brain.py case-muse-seat-01</code>
+     —— 验证器独立重放全部事件，不依赖生成方。</p>
+  <p>零安装复核：双击同目录的 <code>verify.html</code>，浏览器本地重算哈希链与签名，不联网、不装 Python。</p>
+  <p>公钥指纹：<span class="fp">SHA256:VIDJSRCAHI5EBFIMVWCHKD674JQCSMJ5</span>
+     · 签名算法 Ed25519 · 逐事件签名</p>
+  <p>账本：findings.jsonl（20 行，Hash 链）· 视图：view.json ·
+     被审清单：artifact.manifest.json</p>
+</div>
+
+</div></body></html>

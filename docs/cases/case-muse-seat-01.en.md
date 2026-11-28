@@ -99,8 +99,9 @@ It also does not prove:
 
 ## Reproduce it
 
-The case package (`case-muse-seat-01`, with `findings.jsonl`, `pubkey.pem` and the reviewed file) is
-available on request. Re-run the public verifier V1–V11 against it with only the public key.
+The case package is in this repository, at `examples/case-muse-seat-01/` — `findings.jsonl`,
+`view.json`, `pubkey.pem` and the reviewed file. Nothing is held back: run the public verifier
+against it with only the public key, or let CI do it, which runs V1–V11 on it on every push.
 
 One caveat for anyone re-running it on a different machine: V11 accepts an absolute manifest root,
 so a package can pass where it was built and fail everywhere else. Check `artifact.manifest.json`

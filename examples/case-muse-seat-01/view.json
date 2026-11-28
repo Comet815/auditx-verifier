@@ -1,0 +1,164 @@
+{
+  "case": {
+    "artifact": {
+      "artifact_id": "local-worker-blind",
+      "kind": "code",
+      "manifest": {
+        "path": "artifact.manifest.json",
+        "sha256": "sha256:314af7762cae1ae33268b0091b95551189b5cca922407389df20a9a309489bd0"
+      },
+      "snapshot_hash": "sha256:011ead34d2d60fd3bcd27a7aee1ab610f9b3a6c79227fd1d99e29f0617d10788",
+      "uri": "artifact/local_worker.py"
+    },
+    "dimensions": [
+      "logic",
+      "quality"
+    ],
+    "max_rounds": 3,
+    "min_findings": {
+      "logic": 1,
+      "quality": 1
+    },
+    "rigor": "deep"
+  },
+  "case_id": "case-muse-seat-01",
+  "digest": {
+    "by_severity": {
+      "INFO": 3,
+      "MINOR": 4
+    },
+    "overruled": 0,
+    "retracted": 0,
+    "sustained": 7
+  },
+  "findings": {
+    "F-001": {
+      "dimension": "logic",
+      "rechecks": [],
+      "severity": "MINOR",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-001"
+      ]
+    },
+    "F-002": {
+      "dimension": "logic",
+      "rechecks": [],
+      "severity": "MINOR",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-002"
+      ]
+    },
+    "F-003": {
+      "dimension": "quality",
+      "rechecks": [],
+      "severity": "INFO",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-003"
+      ]
+    },
+    "F-004": {
+      "dimension": "quality",
+      "rechecks": [],
+      "severity": "INFO",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-004"
+      ]
+    },
+    "F-005": {
+      "dimension": "logic",
+      "rechecks": [],
+      "severity": "MINOR",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-005"
+      ]
+    },
+    "F-006": {
+      "dimension": "logic",
+      "rechecks": [],
+      "severity": "MINOR",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-006"
+      ]
+    },
+    "F-007": {
+      "dimension": "quality",
+      "rechecks": [],
+      "severity": "INFO",
+      "severity_final": null,
+      "status": "sustained",
+      "verdict_chain": [
+        "V-007"
+      ]
+    }
+  },
+  "head": {
+    "hash": "sha256:8216b67f48e1524bbc417b33ce6573f73b47bd9c0d0ef207986ee4985d48d117",
+    "seq": 20
+  },
+  "phase": "frozen",
+  "release": "reject",
+  "rounds": {
+    "current": 0,
+    "max": 3
+  },
+  "scan": [
+    "S-MUSE|logic",
+    "S-MUSE|quality"
+  ],
+  "seats": {
+    "S-MUSE": {
+      "assignee": {
+        "host_id": "muse-linux",
+        "model": "muse-wonder-full",
+        "thread_id": "blindtest-2026-11-27",
+        "vendor": "muse"
+      },
+      "blind": true,
+      "dimensions": [
+        "logic",
+        "quality"
+      ],
+      "granted_seq": 2,
+      "lease_expires_at": "2026-11-27T11:21:12.970242+00:00",
+      "role": "reviewer"
+    },
+    "S-P": {
+      "assignee": {
+        "host_id": "local",
+        "model": "human",
+        "thread_id": "local",
+        "vendor": "client"
+      },
+      "blind": true,
+      "dimensions": [],
+      "granted_seq": 3,
+      "lease_expires_at": "2026-11-27T11:21:13.013732+00:00",
+      "role": "producer"
+    },
+    "arbiter": {
+      "assignee": {
+        "model": "arbiter/local"
+      },
+      "blind": false,
+      "dimensions": [
+        "logic",
+        "quality"
+      ],
+      "granted_seq": 1,
+      "lease_expires_at": "2026-12-04T07:21:12.922027+00:00",
+      "role": "arbiter"
+    }
+  }
+}

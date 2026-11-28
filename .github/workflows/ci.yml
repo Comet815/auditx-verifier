@@ -22,6 +22,7 @@ jobs:
           python-version: "3.11"
       - run: pip install jsonschema cryptography
       - run: python verify_review_brain.py examples/case-demo
+      - run: python verify_review_brain.py examples/case-muse-seat-01
 
   browser:
     name: JS kernel (${{ matrix.os }})

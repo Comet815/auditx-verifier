@@ -89,6 +89,10 @@ python verify_review_brain.py examples/case-demo
 
 结论是 REJECT，附三条整改条件。这类问题门禁永远发现不了——它们全都「跑得通」。
 
+`examples/case-muse-seat-01` 是一份**真实**案卷：一个外部席位在自己的机器上签下 20 条事件，
+第二方只拿公钥就把签名、证据定位和交卷清单全验了一遍。它证明的是机制，不是判断力——
+哪些算证明了、哪些不算，写在 [docs/cases/case-muse-seat-01.md](docs/cases/case-muse-seat-01.md)。
+
 ---
 
 ## 校验什么
@@ -145,6 +149,8 @@ verifier/
   shell.html                页面模板
   test_verifier.js          内核测试（16 项，含 5 组破坏性用例）
 examples/case-handoff/     一个「跑得通但不该交付」的脚本，3 条缺陷 / REJECT
+examples/case-muse-seat-01/ 外部席位签下的真实案卷：20 条签名事件 / 7 条缺陷 / REJECT
+                            讲解见 docs/cases/case-muse-seat-01.md（中）· .en.md（英）
 examples/case-demo/
   findings.jsonl            示例账本（12 条事件，已签名）
   artifact.manifest.json    被审文件清单

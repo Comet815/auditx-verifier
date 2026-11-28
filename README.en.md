@@ -120,7 +120,9 @@ verifier/
   test_verifier.js         16 checks, incl. 5 tamper cases
 examples/case-demo/        clean review: 12 signed events, 0 findings rejected
 examples/case-handoff/     a script that passes the gates but should not ship
-docs/                      screenshots
+examples/case-muse-seat-01/ a real case signed by an external seat: 20 signed events,
+                           7 findings, reject — written up in docs/cases/case-muse-seat-01.en.md
+docs/                      screenshots + case records
 .github/workflows/ci.yml   Python + Node, on Linux and Windows
 ```
 
