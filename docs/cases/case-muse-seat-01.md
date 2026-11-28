@@ -97,8 +97,9 @@
 
 ## 复现
 
-案件包（`case-muse-seat-01`，含 `findings.jsonl`、`pubkey.pem` 与被审文件）可索取。
-拿到之后，只用公钥对包跑一遍公开的 V1–V11 复核器即可。
+案件包就在本仓库：`examples/case-muse-seat-01/`，含 `findings.jsonl`、`view.json`、`pubkey.pem`
+与被审文件。**没有任何一件是需要私下索取的**——拿到之后只用公钥跑一遍公开的 V1–V11 复核器即可；
+也可以干脆不跑，CI 每次推送都会对它验一遍。
 
 换台机器复现前提醒一句：V11 **接受**清单里的绝对 `root`，所以一个包可以"在出生地过关、
 在别处挂"。先看一眼 `artifact.manifest.json`——`root` 是相对路径，包才是可搬的。
