@@ -26,6 +26,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -102,13 +103,44 @@ def verify_signatures(events: list[dict], case_dir: Path,
     return problems
 
 
+_LINE_SUFFIX = re.compile(r"^(?P<rel>.+):(?P<start>\d+)(?:-(?P<end>\d+))?$")
+
+
+def _norm_line(s: str) -> str:
+    return " ".join(s.split())
+
+
+def _quote_anchored(text: str, quote: str, start: int, end: int | None) -> bool:
+    """引文是否就位于所标行号处（1 起）。
+
+    逐行做空白归一后比对：多行引文须与 start 起的连续行整段吻合；
+    单行引文允许是所标行的片段。给了 end 时引文不得越过 end 行。
+    """
+    lines = text.splitlines()
+    if start < 1 or start > len(lines):
+        return False
+    qlines = [_norm_line(x) for x in quote.split("\n")]
+    while qlines and not qlines[-1]:
+        qlines.pop()
+    if not qlines:
+        return True
+    last = start + len(qlines) - 1
+    if last > len(lines) or (end is not None and last > end):
+        return False
+    window = [_norm_line(x) for x in lines[start - 1:last]]
+    if window == qlines:
+        return True
+    return len(qlines) == 1 and bool(qlines[0]) and qlines[0] in window[0]
+
+
 def verify_artifact(events: list[dict], case_dir: Path) -> list[str]:
     """V11：被审文件清单 + 证据可核对。
 
     1) 清单文件摘要与账本记录一致；
     2) 每个被审文件当前哈希与清单一致；
     3) 用清单重算 snapshot_hash，与立案时记录一致；
-    4) 每条 FINDING 的 quote 必须真实出现在其 uri 指向的文件里。
+    4) 每条 FINDING 的 quote 必须真实出现在其 uri 指向的文件里；
+       uri 带 :行号 或 :起-止 后缀时，还必须就位于所标行号处。
     """
     problems: list[str] = []
     opened = next((e for e in events if e.get("event") == "CASE_OPEN"), None)
@@ -156,7 +188,8 @@ def verify_artifact(events: list[dict], case_dir: Path) -> list[str]:
             uri = str(e.get("uri") or "").strip()
             if not uri:
                 continue
-            rel = uri.rsplit(":", 1)[0]
+            m = _LINE_SUFFIX.match(uri)
+            rel = m.group("rel") if m else uri.rsplit(":", 1)[0]
             if rel not in entries or not str(root):
                 continue  # 清单外路径（如通配符）跳过，不判失败
             p = root / rel
@@ -164,8 +197,15 @@ def verify_artifact(events: list[dict], case_dir: Path) -> list[str]:
                 continue
             text = p.read_text(encoding="utf-8", errors="replace")
             quote = str(e.get("content") or "").strip()
-            if quote and quote not in text and " ".join(quote.split()) not in " ".join(text.split()):
+            if not quote:
+                continue
+            if quote not in text and " ".join(quote.split()) not in " ".join(text.split()):
                 problems.append(f"V11 证据不在文件中：{uri} · {quote[:40]!r}")
+            elif m and not _quote_anchored(
+                text, quote, int(m.group("start")),
+                int(m.group("end")) if m.group("end") else None,
+            ):
+                problems.append(f"V11 证据不在所标行号处：{uri} · {quote[:40]!r}")
     return problems
 
 
