@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install jsonschema cryptography
+      - run: python tests/test_v11_line_anchor.py
       - run: python verify_review_brain.py examples/case-demo
       - run: python verify_review_brain.py examples/case-muse-seat-01
 
