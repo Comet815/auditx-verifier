@@ -5,7 +5,7 @@
       "kind": "code",
       "manifest": {
         "path": "artifact.manifest.json",
-        "sha256": "sha256:530fd810852d5435b595ea4c472aa62f558d4eeeb0c49bbd4b155e73e054d714"
+        "sha256": "sha256:6a1c4c9f6687b3376f917b44b7583f78f0a6166e571fc820cf2755d4c02a74ca"
       },
       "snapshot_hash": "sha256:aecde8228e2d82b6d06fe6e15653dd2d2da48bf8a7d098e8bbe02d280ce53bf9",
       "uri": "artifact/"
@@ -64,7 +64,7 @@
     }
   },
   "head": {
-    "hash": "sha256:a155fbd2784f2d16b1bc9fa800cca7efd7816509eab1fb8f8294634b9f867ce1",
+    "hash": "sha256:759687948cde6eebc7d49aa466f479d143fef1047ac5a7d6c7799425d098dabc",
     "seq": 11
   },
   "phase": "frozen",
@@ -91,7 +91,7 @@
         "security"
       ],
       "granted_seq": 2,
-      "lease_expires_at": "2026-11-07T07:09:51.891953+08:00",
+      "lease_expires_at": "2026-11-30T22:46:39.718222+08:00",
       "role": "reviewer"
     },
     "arbiter": {
@@ -104,7 +104,7 @@
         "security"
       ],
       "granted_seq": 1,
-      "lease_expires_at": "2026-11-14T03:09:51.887870+08:00",
+      "lease_expires_at": "2026-12-07T18:46:39.713476+08:00",
       "role": "arbiter"
     }
   }

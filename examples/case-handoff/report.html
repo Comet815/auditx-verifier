@@ -125,7 +125,7 @@
             <span class="ruling">sustained</span>
           </header>
           <h3>没有 dry-run，批量操作无法预演</h3>
-          <pre class="code"><code>if len(sys.argv) != 3:</code><span class="src">rename_batch.py:25</span></pre>
+          <pre class="code"><code>if len(sys.argv) != 3:</code><span class="src">rename_batch.py:24</span></pre>
           <p class="loc">位置：<code>artifact/rename_batch.py:25-28</code></p>
           <p class="why"><b>裁定理由</b>：证据明确，可复现，维持原判。</p>
           <p class="fix"><b>整改建议</b>：加 --dry-run，打印将要发生的改名而不真正执行。</p>
@@ -142,7 +142,7 @@
           <td class="seq">01</td>
           <td><span class="ev">立案</span>
               <code class="mono">CASE_OPEN</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">opening</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -151,7 +151,7 @@
     &quot;kind&quot;: &quot;code&quot;,
     &quot;manifest&quot;: {
       &quot;path&quot;: &quot;artifact.manifest.json&quot;,
-      &quot;sha256&quot;: &quot;sha256:530fd810852d5435b595ea4c472aa62f558d4eeeb0c49bbd4b155e73e054d714&quot;
+      &quot;sha256&quot;: &quot;sha256:6a1c4c9f6687b3376f917b44b7583f78f0a6166e571fc820cf2755d4c02a74ca&quot;
     },
     &quot;snapshot_hash&quot;: &quot;sha256:aecde8228e2d82b6d06fe6e15653dd2d2da48bf8a7d098e8bbe02d280ce53bf9&quot;,
     &quot;uri&quot;: &quot;artifact/&quot;
@@ -172,7 +172,7 @@
           <td class="seq">02</td>
           <td><span class="ev">发席</span>
               <code class="mono">SEAT_GRANTED</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">opening</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -188,8 +188,8 @@
     &quot;security&quot;
   ],
   &quot;lease&quot;: {
-    &quot;expires_at&quot;: &quot;2026-11-07T07:09:51.891953+08:00&quot;,
-    &quot;lease_hash&quot;: &quot;sha256:a7920b91be79fd14769bd1cb78f9243eeee912dbc79b35988e10e7e6feb629ea&quot;,
+    &quot;expires_at&quot;: &quot;2026-11-30T22:46:39.718222+08:00&quot;,
+    &quot;lease_hash&quot;: &quot;sha256:239e240b414c8b92b113df31b775d8bb8c36399a4540fa51899335622f93c53b&quot;,
     &quot;lease_id&quot;: &quot;lease-S-01&quot;
   },
   &quot;role&quot;: &quot;reviewer&quot;,
@@ -200,7 +200,7 @@
           <td class="seq">03</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -226,7 +226,7 @@
           <td class="seq">04</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -252,7 +252,7 @@
           <td class="seq">05</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -262,7 +262,7 @@
     {
       &quot;content&quot;: &quot;if len(sys.argv) != 3:&quot;,
       &quot;kind&quot;: &quot;quote&quot;,
-      &quot;uri&quot;: &quot;rename_batch.py:25&quot;
+      &quot;uri&quot;: &quot;rename_batch.py:24&quot;
     }
   ],
   &quot;finding_id&quot;: &quot;F-003&quot;,
@@ -278,7 +278,7 @@
           <td class="seq">06</td>
           <td><span class="ev">交卷</span>
               <code class="mono">SCAN_DONE</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -300,7 +300,7 @@
           <td class="seq">07</td>
           <td><span class="ev">交卷</span>
               <code class="mono">SCAN_DONE</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -318,7 +318,7 @@
           <td class="seq">08</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -333,7 +333,7 @@
           <td class="seq">09</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -348,7 +348,7 @@
           <td class="seq">10</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -363,12 +363,12 @@
           <td class="seq">11</td>
           <td><span class="ev">结案</span>
               <code class="mono">CASE_FROZEN</code></td>
-          <td class="mono dim">2026-11-07<br>03:09:51</td>
+          <td class="mono dim">2026-11-30<br>18:46:39</td>
           <td>arbiter</td>
           <td class="dim">remediation</td>
           <td><details><summary>查看</summary><pre class="raw">{
   &quot;archive&quot;: {
-    &quot;frozen_snapshot_hash&quot;: &quot;sha256:564b841296023c0f25fa7775d93154b97a40a3028ff7fdcd85d7e0ade1eabb8a&quot;,
+    &quot;frozen_snapshot_hash&quot;: &quot;sha256:720f89c455b05b157d313d9f7e26aea9c55cdf30eff7ade83bce43cf3889ad32&quot;,
     &quot;memory_candidates&quot;: []
   },
   &quot;conditions&quot;: [
@@ -395,7 +395,7 @@
   <p>复核方式：<code>python verify_review_brain.py case-handoff</code>
      —— 验证器独立重放全部事件，不依赖生成方。</p>
   <p>零安装复核：双击同目录的 <code>verify.html</code>，浏览器本地重算哈希链与签名，不联网、不装 Python。</p>
-  <p>公钥指纹：<span class="fp">SHA256:VRIIUIKD4JKRFOPNKM7TFJK46OIOBEGS</span>
+  <p>公钥指纹：<span class="fp">SHA256:T3UKBINFH4TSGFNMJBMAHJUPPBEM7YW7</span>
      · 签名算法 Ed25519 · 逐事件签名</p>
   <p>账本：findings.jsonl（11 行，Hash 链）· 视图：view.json ·
      被审清单：artifact.manifest.json</p>
