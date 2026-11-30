@@ -112,7 +112,7 @@
             <span class="ruling">sustained</span>
           </header>
           <h3>库存检查与扣减不在同一事务，并发结算可超卖</h3>
-          <pre class="code"><code>if (goods.stock &lt;= 0) throw new Error(&quot;out of stock&quot;)</code><span class="src">checkout.js:9</span></pre>
+          <pre class="code"><code>if (goods.stock &lt;= 0) throw new Error(&quot;out of stock&quot;)</code><span class="src">checkout.js:8</span></pre>
           <p class="loc">位置：<code>artifact/checkout.js:7-11</code></p>
           <p class="why"><b>裁定理由</b>：证据明确，可复现，维持原判。</p>
           <p class="fix"><b>整改建议</b>：把校验与扣减放进同一事务，或用带条件的原子更新（stock &gt; 0 时自减）。</p>
@@ -142,7 +142,7 @@
           <td class="seq">01</td>
           <td><span class="ev">立案</span>
               <code class="mono">CASE_OPEN</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">opening</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -151,7 +151,7 @@
     &quot;kind&quot;: &quot;code&quot;,
     &quot;manifest&quot;: {
       &quot;path&quot;: &quot;artifact.manifest.json&quot;,
-      &quot;sha256&quot;: &quot;sha256:20fd730da140a4b2641ea7b65171ffd017a91002cf6a36796c4187324f15a8da&quot;
+      &quot;sha256&quot;: &quot;sha256:23f208d141752ec7eb83f627aa5c7d135bc424f5f46366e5c8b4549761b9ac3f&quot;
     },
     &quot;snapshot_hash&quot;: &quot;sha256:d6156982343f439bfd3b7b0652753ea5eaadf65d52ced81af00adc9dab8e63a1&quot;,
     &quot;uri&quot;: &quot;artifact/&quot;
@@ -172,7 +172,7 @@
           <td class="seq">02</td>
           <td><span class="ev">发席</span>
               <code class="mono">SEAT_GRANTED</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">opening</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -187,8 +187,8 @@
     &quot;security&quot;
   ],
   &quot;lease&quot;: {
-    &quot;expires_at&quot;: &quot;2026-11-07T06:02:57.080218+08:00&quot;,
-    &quot;lease_hash&quot;: &quot;sha256:5f282a6225023fc6701ea5bb916a20f9de8395fec13cc69cab21408950f59fcc&quot;,
+    &quot;expires_at&quot;: &quot;2026-11-30T22:42:07.378990+08:00&quot;,
+    &quot;lease_hash&quot;: &quot;sha256:4119611a0ee8ad624f07324972faaa1a408c8f92ce2c517d22b101d7a50aaa7c&quot;,
     &quot;lease_id&quot;: &quot;lease-S-01&quot;
   },
   &quot;role&quot;: &quot;reviewer&quot;,
@@ -199,7 +199,7 @@
           <td class="seq">03</td>
           <td><span class="ev">发席</span>
               <code class="mono">SEAT_GRANTED</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">opening</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -214,8 +214,8 @@
     &quot;logic&quot;
   ],
   &quot;lease&quot;: {
-    &quot;expires_at&quot;: &quot;2026-11-07T06:02:57.087974+08:00&quot;,
-    &quot;lease_hash&quot;: &quot;sha256:2cfd864906aa49d8f89a6818219ca0f58bb45e0a41680468e6e61d1a1ec1ecb0&quot;,
+    &quot;expires_at&quot;: &quot;2026-11-30T22:42:07.387071+08:00&quot;,
+    &quot;lease_hash&quot;: &quot;sha256:d1d8b2b1433705f6e19c3effaf490b65479c30f8c902e2090169174bc34ead07&quot;,
     &quot;lease_id&quot;: &quot;lease-S-02&quot;
   },
   &quot;role&quot;: &quot;reviewer&quot;,
@@ -226,7 +226,7 @@
           <td class="seq">04</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -257,7 +257,7 @@
           <td class="seq">05</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>S-02</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -267,7 +267,7 @@
     {
       &quot;content&quot;: &quot;if (goods.stock &lt;= 0) throw new Error(\&quot;out of stock\&quot;)&quot;,
       &quot;kind&quot;: &quot;quote&quot;,
-      &quot;uri&quot;: &quot;checkout.js:9&quot;
+      &quot;uri&quot;: &quot;checkout.js:8&quot;
     }
   ],
   &quot;finding_id&quot;: &quot;F-002&quot;,
@@ -283,7 +283,7 @@
           <td class="seq">06</td>
           <td><span class="ev">提交缺陷</span>
               <code class="mono">FINDING</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -309,7 +309,7 @@
           <td class="seq">07</td>
           <td><span class="ev">交卷</span>
               <code class="mono">SCAN_DONE</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>S-01</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -331,7 +331,7 @@
           <td class="seq">08</td>
           <td><span class="ev">交卷</span>
               <code class="mono">SCAN_DONE</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>S-02</td>
           <td class="dim">blind</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -349,7 +349,7 @@
           <td class="seq">09</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -364,7 +364,7 @@
           <td class="seq">10</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -379,7 +379,7 @@
           <td class="seq">11</td>
           <td><span class="ev">裁定</span>
               <code class="mono">VERDICT</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">cross</td>
           <td><details><summary>查看</summary><pre class="raw">{
@@ -394,12 +394,12 @@
           <td class="seq">12</td>
           <td><span class="ev">结案</span>
               <code class="mono">CASE_FROZEN</code></td>
-          <td class="mono dim">2026-11-07<br>02:02:57</td>
+          <td class="mono dim">2026-11-30<br>18:42:07</td>
           <td>arbiter</td>
           <td class="dim">remediation</td>
           <td><details><summary>查看</summary><pre class="raw">{
   &quot;archive&quot;: {
-    &quot;frozen_snapshot_hash&quot;: &quot;sha256:d36a296a6b569eb867e7aef1c9ef347f704c37e4022ad2e276652bd90801ef2c&quot;,
+    &quot;frozen_snapshot_hash&quot;: &quot;sha256:072fe326702c72ea114283f933b327630fe0a8a1c944b7fa1385c7cbecfe820b&quot;,
     &quot;memory_candidates&quot;: []
   },
   &quot;conditions&quot;: [
@@ -426,7 +426,7 @@
   <p>复核方式：<code>python verify_review_brain.py case-demo</code>
      —— 验证器独立重放全部事件，不依赖生成方。</p>
   <p>零安装复核：双击同目录的 <code>verify.html</code>，浏览器本地重算哈希链与签名，不联网、不装 Python。</p>
-  <p>公钥指纹：<span class="fp">SHA256:DJZSMPN2EOI4MF6A2L7K5W57B3Q4YP2S</span>
+  <p>公钥指纹：<span class="fp">SHA256:5QGQQZYBYZKJB5THCRUMVIOMDDMS65YN</span>
      · 签名算法 Ed25519 · 逐事件签名</p>
   <p>账本：findings.jsonl（12 行，Hash 链）· 视图：view.json ·
      被审清单：artifact.manifest.json</p>
