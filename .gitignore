@@ -12,3 +12,6 @@ id_rsa*
 
 .DS_Store
 Thumbs.db
+
+# 运行时锁文件（案例构建时生成）
+*.ledger.lock
