@@ -24,6 +24,10 @@ python verify_review_brain.py examples/case-demo
 
 ## 它长什么样
 
+![AuditX 流程：代码切分、findings 回映、只追加签名账本、独立复核、篡改测试](docs/auditx-flow.gif)
+
+*重点在最后几秒：把第 6 条的一个词改掉，复核器当场指出哈希对不上、签名无效。*
+
 ![架构](docs/architecture.png)
 
 ---
