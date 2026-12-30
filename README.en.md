@@ -145,6 +145,7 @@ The producer (the review engine) is not open source; this repository contains th
 verifier only, on purpose. The sister project
 [Hummingbird](https://github.com/Comet815/hummingbird) is a separate production
 pipeline and is unrelated to this repository.
+The same team's [Skills](https://github.com/Comet815/skills) is a separate collection of working methods and skills, applying the same stance — independent verification, counted numbers, clarifying at intake — to everyday work.
 
 ## License
 
